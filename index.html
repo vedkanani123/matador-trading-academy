@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03080b">
+  <title>Price Action, SMC & ICT Trading Programs | Matador Trading Academy</title>
+  <meta name="description" content="Build a clear trading process through Price Action fundamentals or advanced SMC and ICT concepts with structured, risk-first learning at Matador Trading Academy.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Matador Trading Academy | Learn a Clear Trading Process">
+  <meta property="og:description" content="Structured Price Action and SMC + ICT programs with live market practice, risk management and guided support.">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <style>
+    :root{
+      --bg:#03080b;
+      --bg-2:#061116;
+      --surface:#08161b;
+      --surface-2:#0b1d23;
+      --surface-3:#0f252c;
+      --ink:#f5fbfd;
+      --muted:#9eb0b6;
+      --soft:#cbd8dc;
+      --cyan:#16bed9;
+      --cyan-2:#72e9f7;
+      --cyan-dark:#067d93;
+      --green:#5ee0ad;
+      --danger:#ffb4a6;
+      --line:rgba(188,232,240,.14);
+      --line-strong:rgba(22,190,217,.3);
+      --shadow:0 28px 90px rgba(0,0,0,.46);
+      --radius:24px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 82% 5%,rgba(22,190,217,.14),transparent 28rem),
+        radial-gradient(circle at 7% 33%,rgba(22,190,217,.07),transparent 28rem),
+        linear-gradient(180deg,#03080b 0%,#041015 52%,#03080b 100%);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;opacity:.48;
+      background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+      background-size:58px 58px;
+      mask-image:linear-gradient(to bottom,#000,transparent 86%);
+    }
+    body::after{
+      content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+      background:linear-gradient(110deg,transparent 0 49.8%,rgba(22,190,217,.025) 50%,transparent 50.2%);
+    }
+    a{color:inherit}
+    button,input,select{font:inherit}
+    img,svg{display:block;max-width:100%}
+    button{color:inherit}
+    .container{width:min(calc(100% - 36px),var(--max));margin-inline:auto}
+    .page-shell{overflow:hidden}
+    .brand-row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0 4px}
+    .brand-row img{width:min(190px,55vw);height:auto}
+    .brand-note{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    .brand-note::before{content:"";width:8px;height:8px;border-radius:999px;background:var(--green);box-shadow:0 0 0 6px rgba(94,224,173,.1)}
+
+    .hero{min-height:calc(100svh - 98px);display:flex;align-items:center;padding:44px 0 82px;position:relative}
+    .hero::before{content:"";position:absolute;width:520px;height:520px;right:-210px;top:4%;border:1px solid rgba(22,190,217,.12);border-radius:50%;box-shadow:0 0 0 72px rgba(22,190,217,.025),0 0 0 144px rgba(22,190,217,.018);pointer-events:none}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(370px,.78fr);gap:58px;align-items:center}
+    .eyebrow,.kicker{display:inline-flex;align-items:center;gap:9px;color:var(--cyan-2);font-weight:900;font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+    .eyebrow{border:1px solid var(--line-strong);background:rgba(22,190,217,.07);padding:9px 13px;border-radius:999px}
+    .eyebrow::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(48px,6vw,84px);line-height:.98;letter-spacing:-.058em;margin:24px 0 22px;max-width:850px}
+    h1 .accent{color:var(--cyan-2);text-shadow:0 0 32px rgba(22,190,217,.16)}
+    .hero-copy>p{font-size:clamp(18px,1.8vw,22px);color:var(--soft);max-width:730px;line-height:1.65}
+    .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:30px 0 28px}
+    .button,.cta{border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;font-weight:900;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease,background .2s ease}
+    .button-primary,.cta{background:linear-gradient(135deg,var(--cyan-2),var(--cyan));color:#031014;box-shadow:0 16px 36px rgba(22,190,217,.2);padding:15px 20px}
+    .button-primary:hover,.cta:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(22,190,217,.27)}
+    .button-secondary{padding:14px 18px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:var(--soft)}
+    .button-secondary:hover{border-color:var(--line-strong);background:rgba(22,190,217,.06)}
+    .button svg,.cta svg{width:20px;height:20px}
+    .trust-row{display:flex;flex-wrap:wrap;gap:10px 21px;color:var(--muted);font-size:13px}
+    .trust-row span{display:inline-flex;align-items:center;gap:8px}
+    .trust-row span::before{content:"✓";color:var(--green);font-weight:1000}
+
+    .lead-card{position:relative;border:1px solid rgba(22,190,217,.32);border-radius:28px;background:linear-gradient(150deg,rgba(15,37,44,.98),rgba(5,15,19,.99));box-shadow:var(--shadow);overflow:hidden}
+    .lead-card::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;background:linear-gradient(140deg,rgba(114,233,247,.28),transparent 35%,rgba(22,190,217,.15));filter:blur(24px)}
+    .availability{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:rgba(22,190,217,.08);border-bottom:1px solid rgba(22,190,217,.16);font-size:12px;color:var(--soft)}
+    .availability strong{color:var(--cyan-2)}
+    .availability .live-dot{display:inline-flex;align-items:center;gap:7px}
+    .availability .live-dot::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--green);box-shadow:0 0 0 5px rgba(94,224,173,.1)}
+    .lead-inner{padding:27px}
+    .form-head{display:flex;justify-content:space-between;gap:18px;align-items:start;margin-bottom:18px}
+    .form-head h2{font-size:27px;line-height:1.12;margin-bottom:7px}
+    .form-head p{font-size:13px;color:var(--muted);margin:0}
+    .step-count{font-size:11px;color:var(--cyan-2);font-weight:900;white-space:nowrap;margin-top:5px}
+    .progress{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:24px}
+    .progress span{height:4px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;position:relative}
+    .progress span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--cyan),var(--cyan-2));transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+    .progress span.active::after{transform:scaleX(1)}
+    .form-step{display:none}
+    .form-step.active{display:block}
+    .field{display:grid;gap:7px;margin-bottom:14px}
+    .field label,.choice-label{font-size:12px;font-weight:900;color:#d8e6e9}
+    .required{color:var(--cyan-2)}
+    input,select{width:100%;border:1px solid rgba(211,242,247,.14);border-radius:12px;background:rgba(0,0,0,.2);color:var(--ink);padding:13px 14px;outline:none;transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+    input::placeholder{color:#71848a}
+    select option{color:#081014}
+    input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 4px rgba(22,190,217,.11);background:rgba(0,0,0,.3)}
+    .radio-grid{display:grid;grid-template-columns:1fr;gap:9px;margin:8px 0 17px}
+    .radio-card{position:relative;display:grid;grid-template-columns:18px 1fr;gap:11px;align-items:start;padding:13px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.018);cursor:pointer;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+    .radio-card:hover{border-color:rgba(22,190,217,.32);background:rgba(22,190,217,.045)}
+    .radio-card input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--cyan)}
+    .radio-card strong{display:block;font-size:13px;margin-bottom:2px}
+    .radio-card small{display:block;color:var(--muted);font-size:11px;line-height:1.4}
+    .radio-card:has(input:checked){border-color:var(--cyan);background:rgba(22,190,217,.08);box-shadow:inset 0 0 0 1px rgba(22,190,217,.08)}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .form-actions{display:flex;gap:10px;margin-top:5px}
+    .form-actions .cta{width:100%;padding:14px 18px}
+    .back-btn{border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025);padding:13px 15px;cursor:pointer;font-weight:800}
+    .back-btn:hover{border-color:var(--line-strong)}
+    .consent{display:grid;grid-template-columns:18px 1fr;gap:9px;align-items:start;color:var(--muted);font-size:11px;line-height:1.45;margin:5px 0 14px}
+    .consent input{width:16px;height:16px;margin:2px 0 0;accent-color:var(--cyan)}
+    .consent a,.inline-link{color:var(--cyan-2)}
+    .form-note{text-align:center;color:var(--muted);font-size:11px;margin:12px 0 0}
+    .form-note strong{color:var(--soft)}
+    .form-status{display:none;margin-top:13px;padding:11px 12px;border-radius:10px;font-size:12px}
+    .form-status.show{display:block}
+    .form-status.error{background:rgba(255,180,166,.08);border:1px solid rgba(255,180,166,.28);color:var(--danger)}
+    .form-status.success{background:rgba(94,224,173,.08);border:1px solid rgba(94,224,173,.26);color:#baf4dd}
+    .honeypot{position:absolute!important;left:-9999px!important;opacity:0!important;height:1px!important;width:1px!important}
+
+    .signal-strip{border-block:1px solid var(--line);background:rgba(0,0,0,.14);overflow:hidden}
+    .signal-track{display:flex;gap:0;justify-content:center;flex-wrap:wrap}
+    .signal-track span{padding:16px 22px;color:#b8c8cd;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;border-right:1px solid var(--line)}
+    .signal-track span:first-child{border-left:1px solid var(--line)}
+    .signal-track b{color:var(--cyan-2)}
+
+    .section{padding:98px 0}
+    .section.compact{padding:76px 0}
+    .section-alt{background:linear-gradient(180deg,rgba(8,22,27,.44),rgba(3,8,11,.1));border-block:1px solid rgba(255,255,255,.055)}
+    .section-head{max-width:780px;margin-bottom:40px}
+    .section-title{font-size:clamp(36px,4.6vw,62px);line-height:1.04;letter-spacing:-.045em;margin:12px 0 14px}
+    .section-head p{color:var(--muted);font-size:17px;max-width:690px}
+    .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .problem-card,.benefit-card,.audience-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(150deg,rgba(12,31,37,.78),rgba(5,14,18,.78));padding:24px;position:relative;overflow:hidden}
+    .problem-card::after{content:"";position:absolute;width:130px;height:130px;border:1px solid rgba(22,190,217,.1);border-radius:50%;right:-72px;top:-72px}
+    .problem-card .icon,.benefit-card .icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid rgba(22,190,217,.24);background:rgba(22,190,217,.07);color:var(--cyan-2);margin-bottom:18px}
+    .problem-card .icon svg,.benefit-card .icon svg{width:22px;height:22px}
+    .problem-card h3,.benefit-card h3,.audience-card h3{font-size:19px;line-height:1.25;margin-bottom:9px}
+    .problem-card p,.benefit-card p,.audience-card p{font-size:14px;color:var(--muted);margin-bottom:0}
+
+    .program-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .program-card{border:1px solid var(--line);border-radius:26px;padding:30px;background:linear-gradient(145deg,rgba(10,28,34,.96),rgba(4,13,17,.96));position:relative;overflow:hidden;min-height:100%}
+    .program-card.featured{border-color:rgba(22,190,217,.38);box-shadow:0 24px 70px rgba(0,0,0,.24)}
+    .program-card::after{content:"";position:absolute;width:230px;height:230px;border-radius:50%;right:-120px;top:-120px;background:radial-gradient(circle,rgba(22,190,217,.17),transparent 68%)}
+    .tag{display:inline-flex;padding:6px 9px;border-radius:999px;border:1px solid rgba(22,190,217,.25);background:rgba(22,190,217,.07);color:var(--cyan-2);font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    .program-card h3{font-size:31px;line-height:1.1;margin:17px 0 8px}
+    .program-sub{color:var(--muted);font-size:14px;min-height:44px}
+    .program-label{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--cyan-2);font-weight:900;margin:24px 0 12px}
+    .check-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 18px}
+    .check-list li{position:relative;padding-left:19px;color:#d4e1e4;font-size:13px}
+    .check-list li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:1000}
+    .best-for{margin-top:24px;padding:16px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.024);font-size:13px;color:var(--muted)}
+    .best-for strong{color:var(--ink);display:block;margin-bottom:5px}
+    .program-card .button{margin-top:18px;width:100%}
+
+    .outcome-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+    .market-panel{border:1px solid rgba(22,190,217,.26);border-radius:28px;background:linear-gradient(155deg,rgba(13,34,40,.96),rgba(4,13,17,.98));padding:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .panel-top{display:flex;justify-content:space-between;gap:14px;align-items:center;padding-bottom:13px;border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.1em;font-weight:900}
+    .panel-top span:last-child{color:var(--green)}
+    .chart{height:330px;position:relative;margin-top:16px;border-radius:15px;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px}
+    .chart svg{position:absolute;inset:0;width:100%;height:100%}
+    .chart-note{position:absolute;left:18px;bottom:16px;padding:8px 10px;border-radius:9px;background:rgba(3,8,11,.75);border:1px solid var(--line);font-size:10px;color:var(--muted)}
+    .outcome-list{display:grid;gap:12px}
+    .outcome-item{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+    .outcome-item:last-child{border-bottom:0}
+    .outcome-item .num{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(22,190,217,.08);border:1px solid rgba(22,190,217,.18);color:var(--cyan-2);font-size:11px;font-weight:900}
+    .outcome-item h3{font-size:17px;margin-bottom:4px}
+    .outcome-item p{color:var(--muted);font-size:13px;margin:0}
+
+    .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .benefit-card{padding:22px}
+    .benefit-card .icon{margin-bottom:14px}
+
+    .learning-loop{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:step}
+    .loop-card{border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(255,255,255,.02);position:relative}
+    .loop-card::before{counter-increment:step;content:"0" counter(step);display:block;color:var(--cyan-2);font-size:11px;font-weight:900;letter-spacing:.12em;margin-bottom:24px}
+    .loop-card:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:999px;background:var(--bg-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--cyan);z-index:2}
+    .loop-card h3{font-size:17px;margin-bottom:7px}
+    .loop-card p{font-size:13px;color:var(--muted);margin:0}
+
+    .audience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .audience-card .num{font-size:11px;color:var(--cyan-2);font-weight:900;letter-spacing:.12em;display:block;margin-bottom:28px}
+
+    .truth-box{border:1px solid rgba(22,190,217,.28);border-radius:24px;padding:30px;background:linear-gradient(135deg,rgba(22,190,217,.09),rgba(255,255,255,.015));display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+    .truth-box .shield{width:56px;height:56px;display:grid;place-items:center;border-radius:16px;background:rgba(22,190,217,.09);border:1px solid rgba(22,190,217,.22);color:var(--cyan-2)}
+    .truth-box .shield svg{width:28px;height:28px}
+    .truth-box h2{font-size:28px;line-height:1.15;margin-bottom:8px}
+    .truth-box p{color:var(--muted);margin-bottom:0}
+
+    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+    details{border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.02);overflow:hidden}
+    summary{list-style:none;cursor:pointer;padding:17px 50px 17px 18px;font-size:13px;font-weight:850;position:relative}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";position:absolute;right:17px;top:50%;transform:translateY(-50%);color:var(--cyan-2);font-size:20px;font-weight:400}
+    details[open] summary::after{content:"−"}
+    details p{padding:0 18px 18px;color:var(--muted);font-size:13px;margin:0}
+
+    .final-cta{border:1px solid rgba(22,190,217,.28);border-radius:28px;background:linear-gradient(120deg,rgba(15,43,50,.96),rgba(6,17,21,.97));padding:40px;display:grid;grid-template-columns:1fr 320px;gap:36px;align-items:center;position:relative;overflow:hidden;box-shadow:0 25px 80px rgba(0,0,0,.22)}
+    .final-cta::after{content:"";position:absolute;width:300px;height:300px;border:1px solid rgba(22,190,217,.11);border-radius:50%;right:-120px;top:-155px;box-shadow:0 0 0 65px rgba(22,190,217,.02)}
+    .final-cta h2{font-size:clamp(31px,4vw,48px);line-height:1.05;letter-spacing:-.04em;margin:11px 0}
+    .final-cta p{color:var(--muted);margin:0;max-width:680px}
+    .final-cta .cta{position:relative;z-index:1;width:100%}
+
+    .compliance{padding:28px 0 110px;color:#7f949a;font-size:11px;border-top:1px solid var(--line)}
+    .compliance-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:42px}
+    .compliance p{margin-bottom:8px}
+    .compliance strong{color:#b6c7cb}
+    .sticky-mobile{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:50;text-decoration:none;text-align:center;padding:14px 18px;border-radius:14px;background:linear-gradient(135deg,var(--cyan-2),var(--cyan));color:#031014;font-weight:950;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+
+    dialog{width:min(680px,calc(100% - 32px));border:1px solid rgba(22,190,217,.3);border-radius:22px;background:#071419;color:var(--ink);padding:26px;box-shadow:var(--shadow)}
+    dialog::backdrop{background:rgba(0,0,0,.75);backdrop-filter:blur(5px)}
+    .dialog-head{display:flex;justify-content:space-between;gap:20px;align-items:start;margin-bottom:18px}
+    .dialog-head h2{font-size:25px;margin:9px 0 0}
+    .dialog-close{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);cursor:pointer;font-size:24px;line-height:1}
+    dialog p{font-size:13px;color:var(--muted)}
+
+    @media(max-width:980px){
+      .hero{min-height:auto;padding-top:40px}
+      .hero-grid,.outcome-grid{grid-template-columns:1fr}
+      .hero-grid{gap:42px}
+      .hero-copy{max-width:780px}
+      .lead-card{max-width:650px}
+      .problem-grid,.benefit-grid{grid-template-columns:1fr 1fr}
+      .learning-loop{grid-template-columns:1fr 1fr}
+      .loop-card:nth-child(2)::after{display:none}
+      .final-cta{grid-template-columns:1fr}
+    }
+    @media(max-width:720px){
+      .container{width:min(calc(100% - 26px),var(--max))}
+      .brand-row{padding-top:16px;justify-content:center}
+      .brand-row img{width:min(160px,65vw)}
+      .brand-note{display:none}
+      .hero{padding:36px 0 64px}
+      h1{font-size:clamp(43px,13.8vw,64px)}
+      .hero-copy>p{font-size:17px}
+      .hero-actions{align-items:stretch;flex-direction:column}
+      .hero-actions .button{width:100%}
+      .lead-inner{padding:22px 18px}
+      .availability{padding:11px 16px;align-items:flex-start;flex-direction:column;gap:5px}
+      .form-head h2{font-size:24px}
+      .two-col,.program-grid,.problem-grid,.benefit-grid,.audience-grid,.faq-grid,.compliance-grid{grid-template-columns:1fr}
+      .section{padding:72px 0}
+      .section.compact{padding:58px 0}
+      .section-title{font-size:clamp(35px,10vw,48px)}
+      .signal-track{justify-content:flex-start;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+      .signal-track::-webkit-scrollbar{display:none}
+      .signal-track span{white-space:nowrap}
+      .check-list{grid-template-columns:1fr}
+      .market-panel{padding:14px}
+      .chart{height:270px}
+      .learning-loop{grid-template-columns:1fr}
+      .loop-card::after{display:none!important}
+      .truth-box{grid-template-columns:1fr}
+      .final-cta{padding:28px 22px}
+      .sticky-mobile{display:block}
+      .compliance{padding-bottom:92px}
+      .form-actions{flex-wrap:wrap}
+      .back-btn{width:100%}
+    }
+    @media(max-width:430px){
+      .brand-row img{width:150px}
+      .hero{padding-top:28px}
+      h1{font-size:43px}
+      .eyebrow{font-size:10px;letter-spacing:.1em}
+      .lead-card{border-radius:22px}
+      .program-card{padding:24px 20px}
+      .problem-card,.benefit-card,.audience-card{padding:20px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="container brand-row" aria-label="Matador Trading Academy">
+      <img src="assets/logo.png" alt="Matador Trading Academy">
+      <div class="brand-note">Risk-first market education</div>
+    </div>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Price Action • SMC • ICT • Risk Management</span>
+            <h1 id="hero-title">Stop guessing at charts. Build a trading process you can <span class="accent">explain.</span></h1>
+            <p>Learn market structure, price behaviour, entries, exits and risk discipline through a clear path—from Price Action fundamentals to advanced SMC and ICT concepts.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#lead-form">Check my best-fit program
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+              <a class="button button-secondary" href="#programs">See both programs</a>
+            </div>
+            <div class="trust-row" aria-label="Course highlights">
+              <span>Beginner-to-advanced learning paths</span>
+              <span>Live market practice</span>
+              <span>Online and Surat options</span>
+              <span>No profit promises</span>
+            </div>
+          </div>
+
+          <aside class="lead-card" id="lead-form" aria-label="Course guidance form">
+            <div class="availability">
+              <span class="live-dot"><strong>Small-batch mentorship</strong></span>
+              <span>Check the next suitable schedule</span>
+            </div>
+            <div class="lead-inner">
+              <div class="form-head">
+                <div>
+                  <h2>Find the right starting point</h2>
+                  <p>Answer a few questions. No payment on this page.</p>
+                </div>
+                <span class="step-count" id="stepCount">Step 1 of 2</span>
+              </div>
+              <div class="progress" aria-hidden="true"><span class="active"></span><span></span></div>
+
+              <form id="enquiryForm" novalidate>
+                <input class="honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="gclid"><input type="hidden" name="fbclid">
+
+                <div class="form-step active" data-step="1">
+                  <span class="choice-label">Which path interests you? <span class="required">*</span></span>
+                  <div class="radio-grid">
+                    <label class="radio-card">
+                      <input type="radio" name="program" value="Foundation Price Action" required>
+                      <span><strong>Foundation: Price Action</strong><small>For beginners or traders rebuilding their fundamentals.</small></span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="program" value="Advanced SMC + ICT">
+                      <span><strong>Advanced: SMC + ICT</strong><small>For traders ready to study liquidity and institutional concepts.</small></span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="program" value="Recommend the best program">
+                      <span><strong>I am not sure yet</strong><small>Let the course advisor recommend the better starting point.</small></span>
+                    </label>
+                  </div>
+                  <div class="field">
+                    <label for="experience">Current trading experience <span class="required">*</span></label>
+                    <select id="experience" name="experience" required>
+                      <option value="">Choose your experience</option>
+                      <option>Complete beginner</option>
+                      <option>Under 6 months</option>
+                      <option>6 months to 2 years</option>
+                      <option>More than 2 years</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="challenge">Your biggest current challenge <span class="required">*</span></label>
+                    <select id="challenge" name="challenge" required>
+                      <option value="">Choose one</option>
+                      <option>Understanding market structure</option>
+                      <option>Finding clear entries and exits</option>
+                      <option>Risk management and psychology</option>
+                      <option>Inconsistent or random execution</option>
+                      <option>Learning SMC and ICT correctly</option>
+                    </select>
+                  </div>
+                  <button class="cta" type="button" id="nextStep">Continue to contact details
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                  <p class="form-note">Form takes about <strong>45 seconds</strong>. Batch availability is confirmed after enquiry.</p>
+                </div>
+
+                <div class="form-step" data-step="2">
+                  <div class="two-col">
+                    <div class="field"><label for="name">Full name <span class="required">*</span></label><input id="name" name="name" autocomplete="name" placeholder="Your full name" required></div>
+                    <div class="field"><label for="phone">WhatsApp number <span class="required">*</span></label><input id="phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" required></div>
+                  </div>
+                  <div class="two-col">
+                    <div class="field"><label for="city">City <span class="required">*</span></label><input id="city" name="city" autocomplete="address-level2" placeholder="Your city" required></div>
+                    <div class="field"><label for="mode">Preferred learning mode <span class="required">*</span></label>
+                      <select id="mode" name="mode" required><option value="">Choose mode</option><option>Live online</option><option>Surat classroom</option><option>Either is suitable</option></select>
+                    </div>
+                  </div>
+                  <div class="field"><label for="contact_time">Best time to contact</label>
+                    <select id="contact_time" name="contact_time"><option>Any time</option><option>10 AM – 1 PM</option><option>1 PM – 5 PM</option><option>5 PM – 8 PM</option></select>
+                  </div>
+                  <label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree to be contacted by Matador Trading Academy about course details. I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy notice</a>. <span class="required">*</span></span></label>
+                  <div class="form-actions">
+                    <button class="back-btn" type="button" id="backStep">Back</button>
+                    <button class="cta" type="submit">Check batch & get guidance
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg>
+                    </button>
+                  </div>
+                  <p class="form-note">Your details are used only for this enquiry. <strong>Trading results are never guaranteed.</strong></p>
+                </div>
+                <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <div class="signal-strip" aria-label="Curriculum themes">
+        <div class="signal-track">
+          <span><b>01</b> Market Structure</span><span><b>02</b> Price Action</span><span><b>03</b> SMC + ICT</span><span><b>04</b> Risk Management</span><span><b>05</b> Trading Psychology</span><span><b>06</b> Live Practice</span>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="problem-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Why traders stay stuck</span>
+            <h2 class="section-title" id="problem-title">You probably do not need more random setups.</h2>
+            <p>You need a framework that tells you what to observe, when a trade idea is invalid and how much risk is acceptable before you execute.</p>
+          </div>
+          <div class="problem-grid">
+            <article class="problem-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m6 16 4-7 4 5 4-8"/></svg></div><h3>Every chart feels different</h3><p>Without market structure, traders often react to candles instead of reading context.</p></article>
+            <article class="problem-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-5"/></svg></div><h3>Risk changes with emotion</h3><p>A defined plan helps reduce impulsive entries, revenge trading and oversized positions.</p></article>
+            <article class="problem-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></div><h3>Too many concepts, no process</h3><p>Structured learning connects analysis, execution, risk and review into one repeatable routine.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" id="programs" aria-labelledby="program-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">Choose your learning path</span>
+            <h2 class="section-title" id="program-title">Two programs. One disciplined approach.</h2>
+            <p>Start with core Price Action skills or deepen your understanding through liquidity-based SMC and ICT concepts.</p>
+          </div>
+          <div class="program-grid">
+            <article class="program-card">
+              <span class="tag">Foundation program</span>
+              <h3>Price Action Trading</h3>
+              <p class="program-sub">Build a strong base for reading market movement and planning trades with greater clarity.</p>
+              <p class="program-label">What you will learn</p>
+              <ul class="check-list"><li>Market Structure</li><li>Price Action Concepts</li><li>3–4 Proprietary Strategies</li><li>Entry & Exit Techniques</li><li>Risk Management</li><li>Trading Psychology</li><li>Live Market Practice</li></ul>
+              <div class="best-for"><strong>Best for</strong>Complete beginners, traders seeking consistency and anyone rebuilding strong fundamentals.</div>
+              <a class="button button-secondary program-select" href="#lead-form" data-program="Foundation Price Action">Choose Foundation</a>
+            </article>
+            <article class="program-card featured">
+              <span class="tag">Advanced program</span>
+              <h3>SMC + ICT Mastery</h3>
+              <p class="program-sub">Study liquidity, institutional market behaviour and structured execution models.</p>
+              <p class="program-label">What you will learn</p>
+              <ul class="check-list"><li>Smart Money Concepts</li><li>ICT Trading Models</li><li>Liquidity & Market Structure</li><li>Order Blocks & FVGs</li><li>Premium & Discount Zones</li><li>Market Manipulation Concepts</li><li>Institutional Execution</li><li>Advanced Risk Management</li><li>Live Trading Sessions</li></ul>
+              <div class="best-for"><strong>Best for</strong>Experienced traders, Price Action learners ready to level up and students seeking institutional concepts.</div>
+              <a class="button button-primary program-select" href="#lead-form" data-program="Advanced SMC + ICT">Choose Advanced</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="outcome-title">
+        <div class="container outcome-grid">
+          <div class="market-panel" aria-label="Illustrative trading learning chart">
+            <div class="panel-top"><span>Matador learning framework</span><span>Risk first</span></div>
+            <div class="chart">
+              <svg viewBox="0 0 620 330" preserveAspectRatio="none" aria-hidden="true">
+                <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#16bed9" stop-opacity=".28"/><stop offset="1" stop-color="#16bed9" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 275 C45 268,60 240,95 250 S150 270,190 211 S245 176,280 195 S328 160,365 173 S420 127,455 143 S508 99,540 116 S578 72,620 60 L620 330 L0 330Z" fill="url(#area)"/>
+                <path d="M0 275 C45 268,60 240,95 250 S150 270,190 211 S245 176,280 195 S328 160,365 173 S420 127,455 143 S508 99,540 116 S578 72,620 60" fill="none" stroke="#72e9f7" stroke-width="4"/>
+                <path d="M80 260V213M150 246V184M238 219V151M330 184V124M423 153V94M526 119V64" stroke="#5ee0ad" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+                <path d="M80 233h0M150 211h0M238 186h0M330 154h0M423 124h0M526 91h0" stroke="#03080b" stroke-width="14" stroke-linecap="round"/>
+                <path d="M72 289 552 78" stroke="#16bed9" stroke-opacity=".22" stroke-width="2" stroke-dasharray="7 8"/>
+              </svg>
+              <span class="chart-note">Illustrative learning graphic — not live market data</span>
+            </div>
+          </div>
+          <div>
+            <div class="section-head">
+              <span class="kicker">What the course is designed to build</span>
+              <h2 class="section-title" id="outcome-title">Clarity before execution.</h2>
+              <p>Good trading education should make your decision process more visible—not make the market feel magical.</p>
+            </div>
+            <div class="outcome-list">
+              <div class="outcome-item"><span class="num">01</span><div><h3>Read context before setups</h3><p>Use structure, liquidity and price behaviour to understand where a setup is forming.</p></div></div>
+              <div class="outcome-item"><span class="num">02</span><div><h3>Define entries and invalidation</h3><p>Know what must happen before entry and what proves the trade idea wrong.</p></div></div>
+              <div class="outcome-item"><span class="num">03</span><div><h3>Control risk consistently</h3><p>Apply planned risk instead of changing position size based on excitement or fear.</p></div></div>
+              <div class="outcome-item"><span class="num">04</span><div><h3>Review decisions, not only results</h3><p>Build a journal process that separates good execution from random wins and losses.</p></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="why-title">
+        <div class="container">
+          <div class="section-head">
+            <span class="kicker">The Matador approach</span>
+            <h2 class="section-title" id="why-title">Designed for learning—not hype.</h2>
+            <p>The focus is structured education, practical application, personalized guidance and disciplined risk management.</p>
+          </div>
+          <div class="benefit-grid">
+            <article class="benefit-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Step-by-step curriculum</h3><p>Concepts are organized in a logical learning sequence rather than a collection of disconnected setups.</p></article>
+            <article class="benefit-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m7 16 4-5 3 2 4-6"/></svg></div><h3>Live market practice</h3><p>See how the concepts behave in changing conditions and learn to form a structured plan.</p></article>
+            <article class="benefit-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4M12 16h.01"/></svg></div><h3>Risk management first</h3><p>Position sizing, invalidation and risk discipline are treated as essential parts of execution.</p></article>
+            <article class="benefit-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Focused small batches</h3><p>A focused learning environment creates more room for questions, correction and practical discussion.</p></article>
+            <article class="benefit-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></svg></div><h3>Personalized support</h3><p>Get guidance on concepts, practice habits, process and trading psychology as you learn.</p></article>
+            <article class="benefit-card"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 11 2 2 4-4"/></svg></div><h3>Serious learner community</h3><p>Learn alongside students focused on practice, accountability and long-term improvement.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section compact" aria-labelledby="loop-title">
+        <div class="container">
+          <div class="section-head"><span class="kicker">How learning progresses</span><h2 class="section-title" id="loop-title">Learn. Observe. Practice. Review.</h2><p>A simple learning loop helps turn information into a practical decision-making process.</p></div>
+          <div class="learning-loop">
+            <article class="loop-card"><h3>Understand</h3><p>Learn the logic behind structure, liquidity, entries, exits and invalidation.</p></article>
+            <article class="loop-card"><h3>Observe</h3><p>Study live and historical examples to recognize concepts in real conditions.</p></article>
+            <article class="loop-card"><h3>Practice</h3><p>Build trade plans, apply risk rules and develop execution discipline.</p></article>
+            <article class="loop-card"><h3>Refine</h3><p>Review decisions, identify recurring mistakes and improve your process.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section compact section-alt" aria-labelledby="audience-title">
+        <div class="container">
+          <div class="section-head"><span class="kicker">Who this is for</span><h2 class="section-title" id="audience-title">A program for your current stage.</h2></div>
+          <div class="audience-grid">
+            <article class="audience-card"><span class="num">01 • STARTING OUT</span><h3>Complete beginners</h3><p>Start with terminology, market structure, trade planning and risk management.</p></article>
+            <article class="audience-card"><span class="num">02 • REBUILDING</span><h3>Inconsistent traders</h3><p>Replace random decisions with a defined framework, clearer setups and better review habits.</p></article>
+            <article class="audience-card"><span class="num">03 • ADVANCING</span><h3>Experienced learners</h3><p>Deepen your understanding of liquidity and execution through SMC and ICT concepts.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section compact">
+        <div class="container">
+          <div class="truth-box">
+            <div class="shield"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M9 12l2 2 4-5"/></svg></div>
+            <div><span class="kicker">Clear expectations</span><h2>Education can improve your process. It cannot guarantee market profits.</h2><p>Matador Trading Academy teaches analysis, practice, execution discipline and risk management. It is not a signal service, managed account or promise of returns.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-head"><span class="kicker">Frequently asked questions</span><h2 class="section-title" id="faq-title">Before you enquire</h2></div>
+          <div class="faq-grid">
+            <details><summary>Do I need prior trading experience?</summary><p>No. The Foundation Price Action Program is designed for beginners. The Advanced SMC + ICT Program is more suitable for traders who already understand basic charting and market structure.</p></details>
+            <details><summary>Are classes online or offline?</summary><p>Learning options may include live online sessions and in-person training in Surat. Current formats and batch schedules are confirmed during the course consultation.</p></details>
+            <details><summary>Which program should I choose?</summary><p>Choose Foundation when your basics are unclear or execution is inconsistent. Choose Advanced when you understand Price Action and want to study liquidity-based SMC and ICT concepts. Select “not sure” in the form for a recommendation.</p></details>
+            <details><summary>Will the course guarantee profits?</summary><p>No. Trading outcomes cannot be guaranteed. Education can help build knowledge, process and risk discipline, but results depend on skill, behaviour and market conditions.</p></details>
+            <details><summary>What are the fees?</summary><p>Fees can depend on program, learning format and the current batch. Complete pricing and payment terms should be shared transparently during the consultation. This page does not collect payment.</p></details>
+            <details><summary>Is this a signals or advisory service?</summary><p>No. These are educational programs focused on market analysis, trading process and risk management. They are not personalized investment advice or a return guarantee.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section compact">
+        <div class="container">
+          <div class="final-cta">
+            <div><span class="kicker">Do not start at the wrong level</span><h2>Check the next suitable batch and get clear course guidance.</h2><p>Share your experience and learning goal. A Matador course advisor can explain the most suitable path, current format and schedule.</p></div>
+            <a class="cta" href="#lead-form">Complete the 45-second form
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="container compliance" aria-label="Business and risk disclosures">
+      <div class="compliance-grid">
+        <div><p><strong>Matador Trading Academy</strong><br>528 Laxmi Enclave 2, near Gajera School, Katargam, Surat, Gujarat, India</p><p>+91 90991 11264 · matador.infobusiness@gmail.com</p><p><a class="inline-link" href="privacy.html" target="_blank" rel="noopener">Privacy notice</a></p></div>
+        <div><p><strong>Risk disclosure:</strong> Trading in forex, stocks, commodities and cryptocurrency involves substantial risk and may not be suitable for everyone. Leverage can magnify losses. Past performance does not guarantee future results.</p><p>Matador Trading Academy provides educational content only and does not provide managed accounts, guaranteed returns, personalized investment advice or profit promises.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <a class="sticky-mobile" href="#lead-form">Check batch & get course guidance</a>
+
+  <dialog id="privacyDialog" aria-labelledby="privacy-title">
+    <div class="dialog-head"><div><span class="kicker">Privacy notice</span><h2 id="privacy-title">How enquiry information is used</h2></div><button class="dialog-close" type="button" aria-label="Close privacy notice">×</button></div>
+    <p>When you submit the form, Matador Trading Academy may collect your name, mobile number, city, program preference, experience, learning preference and advertising attribution information such as UTM parameters.</p>
+    <p>The information is used to respond to your enquiry, provide course and batch information, understand advertising performance and improve the enquiry experience. It should not be sold to third parties.</p>
+    <p>You may request access, correction or deletion by contacting <strong>matador.infobusiness@gmail.com</strong>. Before publishing, update this notice to match the academy’s actual CRM, analytics tools, retention period and applicable legal requirements.</p>
+  </dialog>
+
+  <script>
+    const CONFIG={whatsappNumber:"919099111264",formEndpoint:"",redirectAfterSubmit:""};
+    const form=document.getElementById("enquiryForm");
+    const steps=[...document.querySelectorAll(".form-step")];
+    const progress=[...document.querySelectorAll(".progress span")];
+    const statusBox=document.getElementById("formStatus");
+    const stepCount=document.getElementById("stepCount");
+    let currentStep=0;
+    let formStarted=false;
+    window.dataLayer=window.dataLayer||[];
+
+    const params=new URLSearchParams(window.location.search);
+    ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","fbclid"].forEach(key=>{if(form.elements[key])form.elements[key].value=params.get(key)||""});
+
+    function setStep(index){
+      currentStep=index;
+      steps.forEach((step,i)=>step.classList.toggle("active",i===index));
+      progress.forEach((bar,i)=>bar.classList.toggle("active",i<=index));
+      stepCount.textContent=`Step ${index+1} of 2`;
+      statusBox.className="form-status";
+      document.getElementById("lead-form").scrollIntoView({behavior:"smooth",block:"center"});
+      if(index===1)setTimeout(()=>document.getElementById("name").focus(),350);
+    }
+    function showStatus(message,type){statusBox.textContent=message;statusBox.className=`form-status show ${type}`}
+    function validateStepOne(){
+      const selected=form.querySelector('input[name="program"]:checked');
+      const experience=form.elements.experience;
+      const challenge=form.elements.challenge;
+      if(!selected){showStatus("Please choose a program option.","error");return false}
+      if(!experience.value){experience.focus();showStatus("Please choose your current trading experience.","error");return false}
+      if(!challenge.value){challenge.focus();showStatus("Please choose your biggest current challenge.","error");return false}
+      return true;
+    }
+    document.getElementById("nextStep").addEventListener("click",()=>{if(validateStepOne()){window.dataLayer.push({event:"lead_form_step",step:1,program:form.elements.program.value});setStep(1)}});
+    document.getElementById("backStep").addEventListener("click",()=>setStep(0));
+    form.addEventListener("focusin",()=>{if(!formStarted){formStarted=true;window.dataLayer.push({event:"lead_form_start",form_name:"course_enquiry"})}},{once:true});
+
+    document.querySelectorAll(".program-select").forEach(link=>link.addEventListener("click",()=>{
+      const value=link.dataset.program;
+      const radio=[...form.querySelectorAll('input[name="program"]')].find(item=>item.value===value);
+      if(radio)radio.checked=true;
+    }));
+
+    function validPhone(value){const digits=value.replace(/\D/g,"");return digits.length>=10&&digits.length<=13}
+    function payload(){return{...Object.fromEntries(new FormData(form).entries()),page_url:window.location.href,submitted_at:new Date().toISOString()}}
+    async function submitEndpoint(data){const response=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});if(!response.ok)throw new Error("Endpoint error")}
+    function openWhatsApp(data){
+      const tracking=[data.utm_source,data.utm_campaign].filter(Boolean).join(" / ");
+      const message=["Hello Matador Trading Academy, I would like course guidance.","",`Name: ${data.name}`,`WhatsApp: ${data.phone}`,`City: ${data.city}`,`Experience: ${data.experience}`,`Program: ${data.program}`,`Challenge: ${data.challenge}`,`Mode: ${data.mode}`,`Contact time: ${data.contact_time}`,tracking?`Campaign: ${tracking}`:""].filter(Boolean).join("\n");
+      window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`,"_blank","noopener,noreferrer");
+    }
+    form.addEventListener("submit",async event=>{
+      event.preventDefault();
+      statusBox.className="form-status";
+      if(form.elements.website.value)return;
+      if(!form.checkValidity()){form.reportValidity();showStatus("Please complete all required details.","error");return}
+      if(!validPhone(form.elements.phone.value)){form.elements.phone.focus();showStatus("Please enter a valid mobile or WhatsApp number.","error");return}
+      const data=payload();
+      const button=form.querySelector('button[type="submit"]');
+      const original=button.innerHTML;button.disabled=true;button.textContent="Submitting…";
+      try{
+        if(CONFIG.formEndpoint)await submitEndpoint(data);else openWhatsApp(data);
+        window.dataLayer.push({event:"generate_lead",form_name:"course_enquiry",program:data.program,experience:data.experience,mode:data.mode});
+        showStatus(CONFIG.formEndpoint?"Thank you. Your enquiry has been received.":"WhatsApp is opening with your details. Tap Send to complete the enquiry.","success");
+        if(CONFIG.redirectAfterSubmit)setTimeout(()=>location.href=CONFIG.redirectAfterSubmit,900);
+      }catch(error){console.error(error);showStatus("The form could not be submitted. Please WhatsApp +91 90991 11264.","error")}
+      finally{button.disabled=false;button.innerHTML=original}
+    });
+  </script>
+</body>
+</html>

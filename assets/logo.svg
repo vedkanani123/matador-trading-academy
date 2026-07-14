@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 168" role="img" aria-labelledby="title desc">
+  <title id="title">Matador Trading Academy</title>
+  <desc id="desc">Matador Trading Academy logo with a stylized market line, bull and trader profile.</desc>
+  <g transform="translate(4 8)">
+    <path d="M18 105c25 4 42 1 54-9 10-8 15-21 23-31 7-9 16-12 28-10 14 2 23 10 32 19 10 9 22 14 37 13 11-1 21-4 31-9" fill="none" stroke="#16bed9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M205 78 253 34" fill="none" stroke="#16bed9" stroke-width="12" stroke-linecap="round"/>
+    <path d="m219 35 35-3-3 35" fill="none" stroke="#16bed9" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M57 57c10-22 27-37 51-44-1 15 4 25 15 31 8-8 18-13 31-14-5 10-6 20-2 29 7 15 20 23 39 24-13 8-26 11-39 8-4 12-13 20-27 23 4-12 2-21-5-28-8 5-17 7-27 6 4-7 5-14 3-21-10-2-23-6-39-14Z" fill="none" stroke="#f5fbfd" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" opacity=".96"/>
+    <path d="M111 55c9 1 17 5 23 11m-9-1 9 1-5 7" fill="none" stroke="#f5fbfd" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M94 79c11 0 19 5 24 14" fill="none" stroke="#f5fbfd" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(285 28)">
+    <text x="0" y="60" fill="#f5fbfd" font-family="Arial, Helvetica, sans-serif" font-size="57" font-weight="800" letter-spacing="6">MATADOR</text>
+    <rect x="3" y="79" width="392" height="2" rx="1" fill="#16bed9" opacity=".42"/>
+    <text x="4" y="112" fill="#16bed9" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="8">TRADING ACADEMY</text>
+  </g>
+</svg>
